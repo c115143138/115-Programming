@@ -12,17 +12,17 @@ import pyautogui
 
 # 先用 capture_coordinates.py 量好，再填入自己的螢幕座標。
 # 左上、右上都是盤面「內側」邊界；格子高度依照盤面寬度推算。
-BOARD_TOP_LEFT = (333,214)# 例如 (246, 233)
-BOARD_TOP_RIGHT = (637,214)# 例如 (556, 233)
+BOARD_TOP_LEFT = (293,239)# 例如 (246, 233)
+BOARD_TOP_RIGHT = (550,239)# 例如 (556, 233)
 # 框住 NEXT 最上面的一塊，不要包含第二塊。
-NEXT_TOP_LEFT = (655,264)
-NEXT_BOTTOM_RIGHT = (722,311)
+NEXT_TOP_LEFT = (565,282)
+NEXT_BOTTOM_RIGHT = (617,324)
 
 ROWS, COLS = 20, 10
 START_DELAY = 5            # 切回遊戲的時間
 SETTLE_DELAY = 0.5         # 等落地和消行動畫；請依畫面調整
-RETRY_DELAY = 0.2          # 盤面不一致時，隔多久再拍一次
-RETRY_COUNT = 2            # 最多重新拍幾次（不含第一次）
+RETRY_DELAY = 0.05          # 盤面不一致時，隔多久再拍一次
+RETRY_COUNT = 100            # 最多重新拍幾次（不含第一次）
 KEY_DELAY = 0.05
 EMPTY_MAX_SUM = 140        # 黑色是 (0, 0, 0)；容許截圖有少量雜訊
 COLOR_DISTANCE = 40
@@ -173,7 +173,7 @@ def choose_move(board, piece):
             if row is None:
                 continue
             after, cleared = place_and_clear(board, shape, row, col)
-            score = row + 100 * cleared - 50 * count_holes(after)
+            score = row + 80 * cleared - 60 * count_holes(after)
             if best is None or score > best[0]:
                 best = (score, turns, col, row, after)
     return best
